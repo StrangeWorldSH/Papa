@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Mejor Papá del Mundo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #02040a;
+            --gold: #f59e0b;
+            --gold-glow: rgba(245, 158, 11, 0.4);
+            --text-light: #f8fafc;
+            --text-muted: #64748b;
+            --glass: rgba(6, 10, 23, 0.8);
+            --border-glass: rgba(245, 158, 11, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            perspective: 1200px;
+        }
+
+        /* PANTALLA INICIAL */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #intro-overlay.loaded {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1) translateZ(300px);
+        }
+
+        .intro-box {
+            text-align: center;
+            padding: 3.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-glass);
+            background: rgba(10, 15, 30, 0.6);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(245, 158, 11, 0.05);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .intro-box h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .play-btn-massive {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--gold), #b45309);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 35px var(--gold-glow);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .play-btn-massive:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 50px var(--gold);
+        }
+
+        .play-btn-massive svg {
+            width: 36px;
+            height: 36px;
+            fill: #fff;
+            margin-left: 8px;
+        }
+
+        /* CONTENEDOR 3D SLIDER */
+        .slider-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateZ(-600px) rotateY(50deg) translateX(250vw);
+            transition: all 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-style: preserve-3d;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateZ(0px) rotateY(0deg) translateX(0);
+        }
+
+        .page.exit {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateZ(-600px) rotateY(-50deg) translateX(-250vw);
+        }
+
+        /* DISPOSICIONES INTERNAS AVANZADAS */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            max-width: 1150px;
+            width: 100%;
+            align-items: center;
+            transform: translateZ(30px);
+        }
+
+        .double-photo-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1150px;
+            width: 100%;
+            transform: translateZ(30px);
+        }
+
+        /* TEXTOS Y BLOQUES */
+        .page h1.main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 8rem;
+            color: var(--gold);
+            text-shadow: 0 0 30px var(--gold-glow);
+            transform: translateZ(60px);
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .page h2.slide-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .page p.narrative {
+            font-size: 1.25rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .carta-box {
+            max-width: 850px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 4rem;
+            border-radius: 28px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            transform: translateZ(40px);
+        }
+
+        .carta-box p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+            color: #e2e8f0;
+        }
+
+        .carta-box p.firma {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--gold);
+            text-align: right;
+            margin-top: 2rem;
+        }
+
+        /* ELEMENTOS FOTOGRÁFICOS */
+        .premium-frame {
+            background: var(--glass);
+            border-radius: 24px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            width: 100%;
+            transition: border-color 0.4s ease;
+        }
+
+        .premium-frame:hover {
+            border-color: var(--gold);
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 115%;
+            background-color: #000;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .frame-footer {
+            padding: 1.2rem 0 0.2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .frame-footer span.caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+        }
+
+        /* TEXTO FLOTANTE DE FRASES */
+        .quote-container {
+            max-width: 900px;
+            text-align: center;
+            transform: translateZ(50px);
+        }
+
+        .quote-container blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-style: italic;
+            line-height: 1.3;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+        }
+
+        /* INFOGRAFÍA DE MÉTRICAS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            width: 100%;
+            transform: translateZ(40px);
+        }
+
+        .metric-card {
+            background: var(--glass);
+            border-top: 3px solid var(--gold);
+            padding: 3rem 2rem;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .metric-card .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .metric-card .label {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        /* INTERFAZ DE NAVEGACIÓN ESCRITORIO */
+        .nav-hints {
+            position: fixed;
+            bottom: 35px; right: 45px;
+            z-index: 100;
+            color: #475569;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* BOTONES DE CONTROL PARA MÓVIL (DOCK INFERIOR) */
+        .mobile-nav-dock {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            display: flex;
+            gap: 20px;
+            background: rgba(6, 10, 23, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .nav-btn-mobile {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            background: rgba(2, 4, 10, 0.8);
+            color: var(--gold);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.05);
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-btn-mobile:active {
+            transform: scale(0.9);
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .nav-btn-mobile svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        #canvas-3d {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        audio { display: none; }
+
+        /* RESPONSIVE DESIGN TOTAL */
+        @media (max-width: 950px) {
+            body { overflow-y: hidden; }
+            .page { padding: 2rem 1.5rem 6rem 1.5rem; justify-content: flex-start; overflow-y: auto; }
+            .split-layout, .double-photo-layout { grid-template-columns: 1fr; gap: 25px; }
+            .metrics-grid { grid-template-columns: 1fr; gap: 15px; }
+            #pag-inicio h1.main-title { font-size: 4.2rem; margin-top: 2rem; }
+            .page h2.slide-headline { font-size: 2.2rem; }
+            .page p.narrative { font-size: 1.1rem; }
+            .carta-box { padding: 2rem 1.5rem; margin-top: 1rem; }
+            .carta-box p { font-size: 1.15rem; }
+            .quote-container blockquote { font-size: 2.2rem; }
+            .metric-card { padding: 1.5rem; }
+            .metric-card .value { font-size: 3rem; }
+            .nav-hints { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-box">
+            <h2>¡Epa, Viejo! Sorpresa...</h2>
+            <button class="play-btn-massive" id="btn-entrar">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div style="color: #475569; margin-top: 1.8rem; font-size: 0.9rem; letter-spacing: 1px;">Presiona para encender la experiencia</div>
+        </div>
+    </div>
+
+    <canvas id="canvas-3d"></canvas>
+
+    <div class="slider-container">
+
+        <div class="page active" id="pag-inicio">
+            <h1 class="main-title">¡Feliz Día, Papá!</h1>
+            <p style="font-family: 'Caveat', cursive; font-size: 2.5rem; color: #94a3b8; text-align: center;">Usa las flechas del teclado o los botones de abajo para viajar por los recuerdos</p>
+        </div>
+
+        <div class="page" id="pag-carta">
+            <div class="carta-box">
+                <p>Aprovecho este día tan especial para recordarte lo mucho que te quiero y lo inmensamente importante que eres en mi vida. Gracias por cada consejo tuyo, por tu apoyo incondicional que nunca falta y por estar siempre ahí al pie del cañón, guiándome en cada paso que doy.</p>
+                <p>Eres mi gran ejemplo a seguir, un hombre increíble y el mejor papá que Dios me pudo haber dado. Cada momento que pasamos juntos es un recuerdo valioso que guardo con un cariño enorme en el corazón.</p>
+                <p>¡Espero que pases un día excelente y de primera! Te mereces lo mejor del mundo hoy y siempre.</p>
+                <p class="firma">Con mucho amor,</p>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="split-layout">
+                <div>
+                    <span class="section-tag">Capítulo I • Orígenes</span>
+                    <h2 class="slide-headline">Los cimientos de lo que somos</h2>
+                    <p class="narrative">Cada paso que doy en la vida está marcado por la dirección que me diste desde el primer día. Tu ejemplo silencioso y tu constancia diaria son el pilar fundamental que sostiene esta familia.</p>
+                    <p class="narrative" style="color: var(--gold); font-family: 'Caveat'; font-size: 1.8rem;">Gracias por enseñarme el valor del esfuerzo real.</p>
+                </div>
+                <div class="premium-frame">
+                    <div class="img-wrapper"><img src="1.jpeg" alt="Recuerdo 1"></div>
+                    <div class="frame-footer"><span class="caption">La base de todo</span><span class="gold" style="font-size: 0.8rem; font-weight: bold;">01</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <span class="section-tag" style="margin-bottom: 1.5rem; text-align: center;">Capítulo II • Presencia constante</span>
+            <h2 class="slide-headline" style="text-align: center; margin-bottom: 2rem;">Aventuras al pie del cañón</h2>
+            <div class="double-photo-layout">
+                <div class="premium-frame">
+                    <div class="img-wrapper"><img src="2.jpeg" alt="Recuerdo 2"></div>
+                    <div class="frame-footer"><span class="caption">Tu guía en cada decisión</span><span class="gold" style="font-size: 0.8rem; font-weight: bold;">02</span></div>
+                </div>
+                <div class="premium-frame">
+                    <div class="img-wrapper"><img src="3.jpeg" alt="Recuerdo 3"></div>
+                    <div class="frame-footer"><span class="caption">Instantes compartidos</span><span class="gold" style="font-size: 0.8rem; font-weight: bold;">03</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="quote-container">
+                <blockquote>"Un buen padre vale por cien maestros. No es el que da la vida, sino el que entrega el alma."</blockquote>
+                <p style="font-family: 'Poppins'; font-weight: 200; letter-spacing: 3px; font-size: 1.1rem; color: #94a3b8;">— DEDICACIÓN INDELIBLE</p>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="split-layout">
+                <div class="double-photo-layout" style="gap: 20px;">
+                    <div class="premium-frame">
+                        <div class="img-wrapper" style="padding-top: 130%;"><img src="4.jpeg" alt="Recuerdo 4"></div>
+                    </div>
+                    <div class="premium-frame" style="margin-top: 20px;">
+                        <div class="img-wrapper" style="padding-top: 130%;"><img src="5.jpeg" alt="Recuerdo 5"></div>
+                    </div>
+                </div>
+                <div>
+                    <span class="section-tag">Capítulo III • Complicidad</span>
+                    <h2 class="slide-headline">Más que un padre, un amigo invaluable</h2>
+                    <p class="narrative">Los mejores momentos no necesitan de grandes escenarios, solo de tu compañía, tus cuentos y la tranquilidad de saber que siempre estás ahí para levantarme.</p>
+                    <p class="narrative">En cada una de estas imágenes se refleja la alegría real de compartir la vida con un hombre excepcional.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <div class="split-layout" style="grid-template-columns: 0.9fr 1.1fr;">
+                <div class="premium-frame">
+                    <div class="img-wrapper"><img src="6.jpeg" alt="Recuerdo 6"></div>
+                    <div class="frame-footer"><span class="caption">Tu luz reflejada en nosotros</span><span class="gold" style="font-size: 0.8rem; font-weight: bold;">06</span></div>
+                </div>
+                <div>
+                    <span class="section-tag">Capítulo IV • Sabiduría</span>
+                    <h2 class="slide-headline">Tu legado grabado en el corazón</h2>
+                    <p class="narrative">Todo lo bueno que intento construir día a día es porque vi el mapa en tus manos. Tu humildad, tu rectitud y tu gran corazón son las lecciones más ricas que heredaré jamás.</p>
+                    <p class="narrative" style="color: var(--gold); font-weight: 600;">"Eres y siempre serás mi héroe cotidiano, viejo."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <span class="section-tag" style="margin-bottom: 1.5rem;">Tu Impacto en nuestras vidas</span>
+            <h2 class="slide-headline" style="text-align: center; margin-bottom: 2.5rem;">Tu Legado en Cifras</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="value">100%</div>
+                    <div class="label">Entrega Incondicional</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">Infinitos</div>
+                    <div class="label">Sabios Consejos</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">Eterno</div>
+                    <div class="label">Amor y Respeto</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="pag-final">
+            <h2 class="main-title" style="font-size: 6rem; margin-bottom: 2rem;">¡Te Amamos, Viejo!</h2>
+            <p style="text-align: center; line-height: 1.6;">EL LEGADO MÁS GRANDE ES TU AMOR • HECHO CON TODO EL CORAZÓN ❤️</p>
+        </div>
+
+    </div>
+
+    <div class="mobile-nav-dock" id="dock-navegacion" style="display: none;">
+        <button class="nav-btn-mobile" id="m-btn-prev" title="Anterior">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <button class="nav-btn-mobile" id="m-btn-next" title="Siguiente">
+            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+    </div>
+
+    <div class="nav-hints" id="indicador-nav" style="display: none;">Navegación ⬅️  ➡️</div>
+
+    <audio id="musica-fondo" src="song.mp3" loop></audio>
+
+    <script>
+        const btnEntrar = document.getElementById('btn-entrar');
+        const introOverlay = document.getElementById('intro-overlay');
+        const musica = document.getElementById('musica-fondo');
+        const indicadorNav = document.getElementById('indicador-nav');
+        const dockNavegacion = document.getElementById('dock-navegacion');
+
+        let currentIndex = 0;
+        const pages = document.querySelectorAll('.page');
+        let isTransitioning = false;
+        let warpSpeed = 1;
+
+        // Inicialización de la app
+        btnEntrar.addEventListener('click', () => {
+            musica.play().catch(() => console.log("Audio en espera"));
+            introOverlay.classList.add('loaded');
+            indicadorNav.style.with = window.innerWidth > 950 ? 'block' : 'none';
+            dockNavegacion.style.display = 'flex'; // Activa el dock flotante táctil
+        });
+
+        // MANEJADOR PRINCIPAL DE DIAPOSITIVAS
+        function changePage(direction) {
+            if (isTransitioning) return;
+
+            let nextIndex = currentIndex;
+            if (direction === 'next' && currentIndex < pages.length - 1) {
+                nextIndex++;
+            } else if (direction === 'prev' && currentIndex > 0) {
+                nextIndex--;
+            } else {
+                return; 
+            }
+
+            isTransitioning = true;
+            warpSpeed = 28; // Empuje hiperespacio en el canvas
+
+            if (direction === 'next') {
+                pages[currentIndex].classList.remove('active');
+                pages[currentIndex].classList.add('exit');
+            } else {
+                pages[currentIndex].classList.remove('active');
+            }
+
+            // Hacer scroll automático al inicio de la hoja si está en móvil
+            pages[nextIndex].scrollTop = 0;
+
+            currentIndex = nextIndex;
+            pages[currentIndex].classList.remove('exit');
+            pages[currentIndex].classList.add('active');
+
+            setTimeout(() => {
+                isTransitioning = false;
+                warpSpeed = 1; // Retorno a velocidad crucero
+            }, 950);
+        }
+
+        // Eventos de Teclado Físico
+        window.addEventListener('keydown', (e) => {
+            if (!introOverlay.classList.contains('loaded')) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') changePage('next');
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changePage('prev');
+        });
+
+        // Soporte de Rueda de Ratón
+        window.addEventListener('wheel', (e) => {
+            if (!introOverlay.classList.contains('loaded')) return;
+            // Solo activar scroll si la sección interna no tiene scroll activo propio (móviles/cajas densas)
+            if (window.innerWidth > 950) {
+                if (e.deltaY > 35) changePage('next');
+                else if (e.deltaY < -35) changePage('prev');
+            }
+        });
+
+        // ENLAZAR BOTONES MÓVILES (Híbrido Click/Touch sin retraso)
+        const btnMPrev = document.getElementById('m-btn-prev');
+        const btnMNext = document.getElementById('m-btn-next');
+
+        ['click', 'touchstart'].forEach(evt => {
+            btnMPrev.addEventListener(evt, (e) => {
+                e.preventDefault();
+                changePage('prev');
+            }, { passive: false });
+
+            btnMNext.addEventListener(evt, (e) => {
+                e.preventDefault();
+                changePage('next');
+            }, { passive: false });
+        });
+
+
+        /* ========================================================================== */
+        /* MOTOR GRÁFICO 3D NATIVO */
+        /* ========================================================================== */
+        const canvas = document.getElementById('canvas-3d');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        const numEstrellas = window.innerWidth > 600 ? 200 : 100; // Menos partículas en móvil para cuidar CPU
+        const estrellas = [];
+        let centroX = w / 2;
+        let centroY = h / 2;
+
+        for (let i = 0; i < numEstrellas; i++) {
+            estrellas.push({
+                x: (Math.random() - 0.5) * w * 2.5,
+                y: (Math.random() - 0.5) * h * 2.5,
+                z: Math.random() * w,
+                r: Math.random() * 1.5 + 0.4,
+                color: Math.random() > 0.35 ? '#f59e0b' : '#d97706'
+            });
+        }
+
+        function render3D() {
+            ctx.fillStyle = `rgba(2, 4, 10, ${0.16 / warpSpeed})`;
+            ctx.fillRect(0, 0, w, h);
+
+            estrellas.forEach(star => {
+                star.z -= 1.6 * warpSpeed;
+
+                if (star.z <= 0) {
+                    star.z = w;
+                    star.x = (Math.random() - 0.5) * w * 2.5;
+                    star.y = (Math.random() - 0.5) * h * 2.5;
+                }
+
+                const fov = 420;
+                const px = (star.x * fov) / star.z + centroX;
+                const py = (star.y * fov) / star.z + centroY;
+                const tamañoRelativo = (star.r * fov) / star.z;
+
+                if (px >= 0 && px <= w && py >= 0 && py <= h) {
+                    ctx.fillStyle = star.color;
+                    ctx.beginPath();
+                    ctx.arc(px, py, Math.abs(tamañoRelativo), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            requestAnimationFrame(render3D);
+        }
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            centroX = w / 2;
+            centroY = h / 2;
+        });
+
+        render3D();
+    </script>
+</body>
+</html>
