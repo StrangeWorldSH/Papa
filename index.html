@@ -32,6 +32,7 @@
             overflow: hidden;
             width: 100vw;
             height: 100vh;
+            position: relative;
             perspective: 1200px;
         }
 
@@ -103,8 +104,8 @@
         /* CONTENEDOR 3D SLIDER */
         .slider-container {
             position: relative;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             z-index: 10;
             transform-style: preserve-3d;
         }
@@ -112,8 +113,8 @@
         .page {
             position: absolute;
             top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            padding: 4rem 2rem;
+            width: 100%; height: 100%;
+            padding: 2rem 1.5rem 7rem 1.5rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -123,6 +124,9 @@
             transform: translateZ(-600px) rotateY(50deg) translateX(250vw);
             transition: all 0.95s cubic-bezier(0.25, 1, 0.5, 1);
             transform-style: preserve-3d;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
         }
 
         .page.active {
@@ -137,7 +141,7 @@
             transform: translateZ(-600px) rotateY(-50deg) translateX(-250vw);
         }
 
-        /* DISPOSICIONES INTERNAS AVANZADAS */
+        /* DISPOSICIONES INTERNAS ADAPTATIVAS */
         .split-layout {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -220,7 +224,7 @@
             margin-top: 2rem;
         }
 
-        /* ELEMENTOS FOTOGRÁFICOS */
+        /* COMPONENTES DE IMAGEN */
         .premium-frame {
             background: var(--glass);
             border-radius: 24px;
@@ -262,7 +266,7 @@
             font-size: 1.6rem;
         }
 
-        /* TEXTO FLOTANTE DE FRASES */
+        /* FRASES E INTERMEDIOS */
         .quote-container {
             max-width: 900px;
             text-align: center;
@@ -279,7 +283,7 @@
             text-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
         }
 
-        /* INFOGRAFÍA DE MÉTRICAS */
+        /* MATRIZ DE MÉTRICAS */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -314,7 +318,7 @@
             text-transform: uppercase;
         }
 
-        /* INTERFAZ DE NAVEGACIÓN ESCRITORIO */
+        /* HINTS DE ESCRITORIO */
         .nav-hints {
             position: fixed;
             bottom: 35px; right: 45px;
@@ -324,22 +328,22 @@
             font-size: 1.5rem;
         }
 
-        /* BOTONES DE CONTROL PARA MÓVIL (DOCK INFERIOR) */
+        /* DOCK DE NAVEGACIÓN MÓVIL EXCLUSIVO */
         .mobile-nav-dock {
             position: fixed;
-            bottom: 25px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 500;
             display: flex;
             gap: 20px;
-            background: rgba(6, 10, 23, 0.6);
+            background: rgba(6, 10, 23, 0.75);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            padding: 10px 20px;
+            padding: 10px 25px;
             border-radius: 40px;
-            border: 1px solid rgba(245, 158, 11, 0.15);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
         }
 
         .nav-btn-mobile {
@@ -371,28 +375,31 @@
             fill: currentColor;
         }
 
+        /* CAPA DE FONDO ESTRICTA */
         #canvas-3d {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100% !important;
+            height: 100% !important;
             z-index: 1;
             pointer-events: none;
+            display: block;
         }
 
         audio { display: none; }
 
-        /* RESPONSIVE DESIGN TOTAL */
+        /* RESPONSIVE BREAKPOINTS */
         @media (max-width: 950px) {
-            body { overflow-y: hidden; }
-            .page { padding: 2rem 1.5rem 6rem 1.5rem; justify-content: flex-start; overflow-y: auto; }
+            .page { padding: 2rem 1.2rem 7rem 1.2rem; justify-content: flex-start; }
             .split-layout, .double-photo-layout { grid-template-columns: 1fr; gap: 25px; }
             .metrics-grid { grid-template-columns: 1fr; gap: 15px; }
-            #pag-inicio h1.main-title { font-size: 4.2rem; margin-top: 2rem; }
+            #pag-inicio h1.main-title { font-size: 4.2rem; margin-top: 1.5rem; }
             .page h2.slide-headline { font-size: 2.2rem; }
             .page p.narrative { font-size: 1.1rem; }
             .carta-box { padding: 2rem 1.5rem; margin-top: 1rem; }
             .carta-box p { font-size: 1.15rem; }
             .quote-container blockquote { font-size: 2.2rem; }
-            .metric-card { padding: 1.5rem; }
+            .metric-card { padding: 1.8rem 1.5rem; }
             .metric-card .value { font-size: 3rem; }
             .nav-hints { display: none !important; }
         }
@@ -416,7 +423,7 @@
 
         <div class="page active" id="pag-inicio">
             <h1 class="main-title">¡Feliz Día, Papá!</h1>
-            <p style="font-family: 'Caveat', cursive; font-size: 2.5rem; color: #94a3b8; text-align: center;">Usa las flechas del teclado o los botones de abajo para viajar por los recuerdos</p>
+            <p style="font-family: 'Caveat', cursive; font-size: 2.5rem; color: #94a3b8; text-align: center;">Usa las flechas o los botones flotantes para viajar en los recuerdos</p>
         </div>
 
         <div class="page" id="pag-carta">
@@ -460,7 +467,7 @@
 
         <div class="page">
             <div class="quote-container">
-                <blockquote>"Un buen padre vale por cien maestros. No es el que da la vida, sino el que entrega el alma."</blockquote>
+                blockquote>"Un buen padre vale por cien maestros. No es el que da la vida, sino el que entrega el alma."</blockquote>
                 <p style="font-family: 'Poppins'; font-weight: 200; letter-spacing: 3px; font-size: 1.1rem; color: #94a3b8;">— DEDICACIÓN INDELIBLE</p>
             </div>
         </div>
@@ -520,7 +527,7 @@
 
         <div class="page" id="pag-final">
             <h2 class="main-title" style="font-size: 6rem; margin-bottom: 2rem;">¡Te Amamos, Viejo!</h2>
-            <p style="text-align: center; line-height: 1.6;">EL LEGADO MÁS GRANDE ES TU AMOR • HECHO CON TODO EL CORAZÓN ❤️</p>
+            <p style="text-align: center; line-height: 1.6; letter-spacing: 2px;">EL LEGADO MÁS GRANDE ES TU AMOR • HECHO CON TODO EL CORAZÓN ❤️</p>
         </div>
 
     </div>
@@ -550,15 +557,15 @@
         let isTransitioning = false;
         let warpSpeed = 1;
 
-        // Inicialización de la app
+        // Desbloqueo inicial
         btnEntrar.addEventListener('click', () => {
-            musica.play().catch(() => console.log("Audio en espera"));
+            musica.play().catch(() => console.log("Audio en espera por interacción"));
             introOverlay.classList.add('loaded');
-            indicadorNav.style.with = window.innerWidth > 950 ? 'block' : 'none';
-            dockNavegacion.style.display = 'flex'; // Activa el dock flotante táctil
+            indicadorNav.style.display = window.innerWidth > 950 ? 'block' : 'none';
+            dockNavegacion.style.display = 'flex';
         });
 
-        // MANEJADOR PRINCIPAL DE DIAPOSITIVAS
+        // MANEJADOR INTERNO DEL DESPLAZAMIENTO 3D
         function changePage(direction) {
             if (isTransitioning) return;
 
@@ -572,7 +579,7 @@
             }
 
             isTransitioning = true;
-            warpSpeed = 28; // Empuje hiperespacio en el canvas
+            warpSpeed = 28; // Empuje hiperespacio de partículas
 
             if (direction === 'next') {
                 pages[currentIndex].classList.remove('active');
@@ -581,7 +588,7 @@
                 pages[currentIndex].classList.remove('active');
             }
 
-            // Hacer scroll automático al inicio de la hoja si está en móvil
+            // Forzar el scroll superior en la hoja entrante (útil en móviles)
             pages[nextIndex].scrollTop = 0;
 
             currentIndex = nextIndex;
@@ -590,28 +597,27 @@
 
             setTimeout(() => {
                 isTransitioning = false;
-                warpSpeed = 1; // Retorno a velocidad crucero
+                warpSpeed = 1; // Retorno a velocidad ambiente
             }, 950);
         }
 
-        // Eventos de Teclado Físico
+        // Entradas físicas por teclado
         window.addEventListener('keydown', (e) => {
             if (!introOverlay.classList.contains('loaded')) return;
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') changePage('next');
             else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changePage('prev');
         });
 
-        // Soporte de Rueda de Ratón
+        // Soporte rueda de mouse inteligente (Solo escritorio)
         window.addEventListener('wheel', (e) => {
             if (!introOverlay.classList.contains('loaded')) return;
-            // Solo activar scroll si la sección interna no tiene scroll activo propio (móviles/cajas densas)
             if (window.innerWidth > 950) {
                 if (e.deltaY > 35) changePage('next');
                 else if (e.deltaY < -35) changePage('prev');
             }
         });
 
-        // ENLAZAR BOTONES MÓVILES (Híbrido Click/Touch sin retraso)
+        // Eventos elásticos de control táctil (Bypass híbrido sin delay)
         const btnMPrev = document.getElementById('m-btn-prev');
         const btnMNext = document.getElementById('m-btn-next');
 
@@ -629,17 +635,26 @@
 
 
         /* ========================================================================== */
-        /* MOTOR GRÁFICO 3D NATIVO */
+        /* MOTOR GRÁFICO 3D NATIVO ADAPTATIVO */
         /* ========================================================================== */
         const canvas = document.getElementById('canvas-3d');
         const ctx = canvas.getContext('2d');
-        let w = canvas.width = window.innerWidth;
-        let h = canvas.height = window.innerHeight;
 
-        const numEstrellas = window.innerWidth > 600 ? 200 : 100; // Menos partículas en móvil para cuidar CPU
+        let w, h, centroX, centroY;
+
+        function ajustarResolucion() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            centroX = w / 2;
+            centroY = h / 2;
+        }
+
+        // Configuración inicial limpia
+        ajustarResolucion();
+
+        // Limitar conteo en dispositivos móviles para cuidar rendimiento físico
+        const numEstrellas = window.innerWidth > 600 ? 190 : 95;
         const estrellas = [];
-        let centroX = w / 2;
-        let centroY = h / 2;
 
         for (let i = 0; i < numEstrellas; i++) {
             estrellas.push({
@@ -664,7 +679,7 @@
                     star.y = (Math.random() - 0.5) * h * 2.5;
                 }
 
-                const fov = 420;
+                const fov = 420; // Plano focal matemático
                 const px = (star.x * fov) / star.z + centroX;
                 const py = (star.y * fov) / star.z + centroY;
                 const tamañoRelativo = (star.r * fov) / star.z;
@@ -680,12 +695,8 @@
             requestAnimationFrame(render3D);
         }
 
-        window.addEventListener('resize', () => {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-            centroX = w / 2;
-            centroY = h / 2;
-        });
+        // Escucha el cambio elástico de orientación y resize
+        window.addEventListener('resize', ajustarResolucion);
 
         render3D();
     </script>
